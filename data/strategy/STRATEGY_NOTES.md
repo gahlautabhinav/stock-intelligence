@@ -185,3 +185,31 @@ evidence yet of any directional edge overall. Sector reweighting only redistribu
 sectors relative to this baseline; it can't create an edge.
 
 Decision: no sector cleared the evidence bar this week. All weights held at 1.0x.
+
+## 2026-12-05
+
+## Weekly strategy review — 2026-12-05
+
+**Backtest: N=184 scored picks, overall direction accuracy 86/184 = 46.7%**
+
+- Upstream Oil: 43% (16/37), CI [29%,59%] — overlaps baseline. No change.
+- Airlines: 58% (15/26), CI [39%,74%] — overlaps baseline. No change.
+- IT Services: 32% (8/25), CI [17%,52%] — overlaps baseline (upper bound 52% vs baseline 47%). No change. Weakest large bucket; worth watching, but it has not cleared the evidence bar.
+- Paints: 48% (11/23), CI [29%,67%] — overlaps baseline. No change.
+- Gold-linked: 53% (9/17), CI [31%,74%] — overlaps baseline. No change.
+- Tyres: 43% (6/14), CI [21%,67%] — overlaps baseline. No change.
+- Private Banks: 64% (7/11), CI [35%,85%] — overlaps baseline. No change.
+- OMC: n=6 (50%) — not enough data yet. No change.
+- FMCG: n=6 (67%) — not enough data yet. No change.
+- Metals: n=5 (60%) — not enough data yet. No change.
+- Pharma: n=5 (40%) — not enough data yet. No change.
+- Auto OEM: n=3 (33%) — not enough data yet. No change.
+- Defense: n=2 (0%) — not enough data yet. No change.
+- Large Cap/Broad Market: n=1 (100%) — not enough data yet. No change.
+- Infra: n=1 (0%) — not enough data yet. No change.
+- Fertilizer: n=1 (0%) — not enough data yet. No change.
+- Logistics: n=1 (0%) — not enough data yet. No change.
+
+Observation: overall direction accuracy (46.7%) sits below a coin flip. With N=184 the 95% CI is roughly [40%,54%], so this is not yet distinguishable from 50% either way — but it is not evidence of edge. Sector reweighting cannot fix a system-wide baseline; if this persists, the place to look is the shared correlation rulebook rather than any single sector.
+
+Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x this week. No MISS_EXAMPLE lines were printed (no sector flagged), so no per-sector cause analysis was done.
