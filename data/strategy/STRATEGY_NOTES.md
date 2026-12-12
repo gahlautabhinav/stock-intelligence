@@ -213,3 +213,26 @@ Decision: no sector cleared the evidence bar this week. All weights held at 1.0x
 Observation: overall direction accuracy (46.7%) sits below a coin flip. With N=184 the 95% CI is roughly [40%,54%], so this is not yet distinguishable from 50% either way — but it is not evidence of edge. Sector reweighting cannot fix a system-wide baseline; if this persists, the place to look is the shared correlation rulebook rather than any single sector.
 
 Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x this week. No MISS_EXAMPLE lines were printed (no sector flagged), so no per-sector cause analysis was done.
+
+## 2026-12-12
+
+**Weekly review 2026-12-12 — Backtest: N=190 scored picks, overall direction accuracy 91/190 = 47.9%**
+
+Overall accuracy is slightly below a coin flip. No sector cleared the evidence bar (n>=8 and 95% Wilson CI fully above or below the 48% baseline).
+
+- Upstream Oil: 46% (n=39), CI [32%,61%] — overlaps baseline. No change.
+- Airlines: 59% (n=27), CI [41%,75%] — overlaps baseline. No change.
+- IT Services: 32% (n=25), CI [17%,52%] — overlaps baseline, but the point estimate is the weakest of the large buckets and the CI upper bound only just reaches baseline. Worth watching; not acting on it yet.
+- Paints: 50% (n=24), CI [31%,69%] — overlaps baseline. No change.
+- Gold-linked: 56% (n=18), CI [34%,75%] — overlaps baseline. No change.
+- Tyres: 43% (n=14), CI [21%,67%] — overlaps baseline. No change.
+- Private Banks: 64% (n=11), CI [35%,85%] — overlaps baseline. No change.
+- FMCG: n=7 (57%) — not enough data. No change.
+- OMC: n=6 (50%) — not enough data. No change.
+- Metals: n=5 (60%) — not enough data. No change.
+- Pharma: n=5 (40%) — not enough data. No change.
+- Auto OEM: n=3 (33%) — not enough data. No change.
+- Defense: n=2 (0%) — not enough data. No change.
+- Large Cap/Broad Market, Infra, Fertilizer, Logistics: n=1 each — not enough data. No change.
+
+Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x. No MISS_EXAMPLE lines were printed (no flagged sectors), so no catalyst-pattern analysis was possible this week. No clear signal yet.
