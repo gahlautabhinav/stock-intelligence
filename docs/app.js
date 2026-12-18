@@ -10,6 +10,7 @@ const STALE_WEEKDAYS = 3;  // weekdays, not calendar days — a Fri→Mon gap is
 let briefings = [];
 const _charts  = {};
 let sectorWeights = {};  // {sector: multiplier}, from the weekly strategy review — see loadSectorWeights()
+let accuracyHistory = [];  // [{date, n, correct, accuracy_pct}], one point per weekly review — see loadAccuracyHistory()
 
 // ── Init ─────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupTheme();
   loadData();
   loadSectorWeights();
+  loadAccuracyHistory();
   setInterval(loadData, REFRESH_MS);
   updateMarketStatus();
   setInterval(updateMarketStatus, 60_000);
@@ -33,6 +35,20 @@ async function loadSectorWeights() {
     sectorWeights = doc.weights || {};
   } catch (e) {
     // stays {} — renderSectorHeatmap() treats a missing entry as "no weight yet", not an error
+  }
+}
+
+// Fire-and-forget, same shape as loadSectorWeights() above: one point per weekly strategy
+// review, backfilled from the 7 reviews that ran before this file existed (hand-extracted
+// from STRATEGY_NOTES.md's own printed "overall direction accuracy" line — see git history
+// of data/strategy/accuracy_history.json for the backfill commit).
+async function loadAccuracyHistory() {
+  try {
+    const res = await fetch(`${BASE_RAW}/data/strategy/accuracy_history.json?t=${Date.now()}`);
+    if (!res.ok) return;
+    accuracyHistory = await res.json();
+  } catch (e) {
+    // stays [] — renderAccuracyHistoryChart() shows an empty-state, not an error
   }
 }
 
@@ -283,6 +299,10 @@ function renderStats() {
         </table>
       </div>
     ` : `<div class="empty">Stats populate after end-of-day data arrives.</div>`}
+
+    <hr class="section-rule">
+    <div class="eyebrow">Weekly Backtest Accuracy</div>
+    <div id="chart-accuracy-history" class="chart-box"></div>
 
     <hr class="section-rule">
     <div class="eyebrow">Market Snapshot Trend</div>
@@ -550,6 +570,48 @@ function makeChart(id, height = 180) {
   return c;
 }
 
+// The one chart that answers "is this system actually getting better" — the weekly
+// strategy review's own backtest accuracy, not a number computed fresh client-side. A 50%
+// reference line is drawn because every pick is a binary direction call: that line is the
+// coin-flip baseline, not an arbitrary target.
+function renderAccuracyHistoryChart() {
+  const t = chartTheme();
+  const data = [...accuracyHistory]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map(e => ({ time: e.date, value: e.accuracy_pct }));
+
+  const chart = makeChart('chart-accuracy-history');
+  if (!chart) return;
+  if (!data.length) { chart.remove(); delete _charts['chart-accuracy-history']; return; }
+
+  const s = chart.addLineSeries({
+    color: t.up,
+    lineWidth: 2,
+    crosshairMarkerVisible: true,
+    lastValueVisible: true,
+    priceFormat: { type: 'custom', formatter: v => v.toFixed(1) + '%' },
+    // A price line doesn't extend the autoscaled range on its own — with real accuracy
+    // clustered well under 50%, the "coin flip" reference would silently clip off the top
+    // of the chart otherwise. Forcing it into the visible range is the point of drawing
+    // it. Must be set at series creation — applyOptions() after the fact doesn't take.
+    autoscaleInfoProvider: original => {
+      const res = original();
+      if (res?.priceRange) {
+        res.priceRange.minValue = Math.min(res.priceRange.minValue, 50);
+        res.priceRange.maxValue = Math.max(res.priceRange.maxValue, 50);
+      }
+      return res;
+    },
+  });
+  s.setData(data);
+  s.createPriceLine({
+    price: 50, color: t.text, lineWidth: 1,
+    lineStyle: LightweightCharts.LineStyle.Dashed,
+    axisLabelVisible: true, title: 'coin flip',
+  });
+  chart.timeScale().fitContent();
+}
+
 function renderSnapshotChart(metric) {
   const m = METRICS[metric] || METRICS.crude_oil;
   const t = chartTheme();
@@ -581,6 +643,9 @@ function renderSnapshotChart(metric) {
 function renderCharts() {
   if (typeof LightweightCharts === 'undefined') return;
   const t = chartTheme();
+
+  // ── Weekly backtest accuracy — the headline "are we improving" chart ──
+  renderAccuracyHistoryChart();
 
   // ── Snapshot trend (selected metric) ──────────────────────
   renderSnapshotChart(_activeMetric);

@@ -579,6 +579,10 @@ app.js — ~700 lines, organized as:
 │   └── renderRisks()
 ├── Charts (LightweightCharts)
 │   ├── renderCharts() — entry point (lazy: only fires when Performance tab active)
+│   ├── renderAccuracyHistoryChart() — reads loadAccuracyHistory()'s accuracyHistory state
+│   │   (data/strategy/accuracy_history.json); 50% coin-flip reference line forced into the
+│   │   visible range via autoscaleInfoProvider set at series-creation time (applyOptions()
+│   │   after the fact does not take effect for this option)
 │   ├── renderSnapshotChart() — line chart per macro metric; FII renders as a zero-centered
 │   │   histogram instead (signed flow, not a price level) via METRICS.fii.isFlow
 │   ├── makeChart() — factory with theme-aware config
@@ -624,7 +628,7 @@ LightweightCharts uses `autoSize: true` to fill its container. When the Performa
 |-----|---------|-------------|
 | Today | Today's full brief (mood, FII, snapshot, news, sectors, picks, EOD results if available) | `briefings.find(x => x.date === todayStr()) \|\| briefings[0]` |
 | History | Collapsible rows for all past days, sorted descending | All `briefings[]`, mapped to expandable rows |
-| Performance | Aggregate stats (win rate, avg move), per-stock table, macro trend charts (incl. FII net flow), sector outlook tracker (last 10 trading days + full-history Weight/Track Record per sector), sector correlation (move-together / hedge pairs) | Computed from all `briefings[]`; Weight from `data/strategy/rule_weights.json` |
+| Performance | Weekly backtest accuracy trend (vs 50% baseline), aggregate stats (win rate, avg move), per-stock table, macro trend charts (incl. FII net flow), sector outlook tracker (last 10 trading days + full-history Weight/Track Record per sector), sector correlation (move-together / hedge pairs) | Computed from all `briefings[]`; Weight from `data/strategy/rule_weights.json`; accuracy trend from `data/strategy/accuracy_history.json` |
 
 ### 7.6 Market Status Indicator
 
@@ -1544,8 +1548,9 @@ a bucket, so there's nothing smoothing would add.
 |---|---|---|
 | `data/strategy/rule_weights.json` | Relay `strategy` action (§5.2) | `{"generated_at": "<ISO timestamp, server-side>", "weights": {"<sector>": <0.5-1.5>, ...}}` |
 | `data/strategy/STRATEGY_NOTES.md` | Relay `strategy` action, **append-only** | One `## <date>` entry per review, oldest first. Never overwritten — it's the audit trail, including weeks where nothing changed. |
+| `data/strategy/accuracy_history.json` | Relay `strategy` action, optional `accuracy_entry` field | `[{"date": "<server-side, YYYY-MM-DD>", "n": <int>, "correct": <int>, "accuracy_pct": <float>}, ...]`, one point per weekly review, re-running the same week replaces that week's entry rather than appending a duplicate. Backfilled 2026-12-18 from the first 7 reviews' own printed accuracy lines in `STRATEGY_NOTES.md` (git history of this file has the backfill as its own commit). Charted on the dashboard as "Weekly Backtest Accuracy" — the one chart that answers "is this actually getting better," against a 50% coin-flip reference line. |
 
-Both live under `data/strategy/`, tracked in git like the rest of `data/`.
+All three live under `data/strategy/`, tracked in git like the rest of `data/`.
 
 ### 17.7 The Weekly Agent
 
@@ -1560,9 +1565,12 @@ lives in exactly one place"). Four steps:
    grounded pattern if one is visible (e.g. "misses cluster on the USD/INR rule specifically").
    Defaults to accepting the mechanical proposal; overriding it needs a stated reason, not a
    hunch — the evidence gate in step 1 already guards against small-sample noise.
-3. **Fixed write** (agent must not modify) — POSTs `{action:"strategy", rule_weights, notes_append}`
-   to the relay with the secret header, trusts the receipt's commit shas as ground truth (same
-   pattern as morning/evening post-F7, §13), writes `/tmp/gh_status.txt` on failure.
+3. **Fixed write** (agent must not modify) — POSTs
+   `{action:"strategy", rule_weights, notes_append, accuracy_entry}` to the relay with the
+   secret header (`accuracy_entry` is `{n, correct, accuracy_pct}`, pasted verbatim from Step
+   1's own `ACCURACY_ENTRY_JSON:` print line, never hand-retyped), trusts the receipt's commit
+   shas as ground truth (same pattern as morning/evening post-F7, §13), writes
+   `/tmp/gh_status.txt` on failure.
 4. **Telegram summary** — always sent, `⚠️` prepended on failure. Same "alert must never depend
    on the thing that broke" rule as the daily agents.
 

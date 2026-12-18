@@ -1,0 +1,9 @@
+[
+  { "date": "2026-10-10", "n": 100, "correct": 47, "accuracy_pct": 47.0 },
+  { "date": "2026-10-17", "n": 105, "correct": 48, "accuracy_pct": 45.7 },
+  { "date": "2026-10-24", "n": 116, "correct": 53, "accuracy_pct": 45.7 },
+  { "date": "2026-10-31", "n": 124, "correct": 57, "accuracy_pct": 46.0 },
+  { "date": "2026-11-07", "n": 152, "correct": 71, "accuracy_pct": 46.7 },
+  { "date": "2026-11-14", "n": 159, "correct": 76, "accuracy_pct": 47.8 },
+  { "date": "2026-11-21", "n": 167, "correct": 79, "accuracy_pct": 47.3 }
+]

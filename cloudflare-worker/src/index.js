@@ -5,9 +5,11 @@
 // returns 403 on writes to api.github.com (reads are fine).
 //
 // action: "morning" | "eod"      -> {entry: {...}}, writes data/<date>.json
-// action: "strategy"             -> {rule_weights: {...}, notes_append: "..."},
-//                                    writes data/strategy/rule_weights.json and
-//                                    appends to data/strategy/STRATEGY_NOTES.md
+// action: "strategy"             -> {rule_weights: {...}, notes_append: "...",
+//                                     accuracy_entry?: {n, correct, accuracy_pct}},
+//                                    writes data/strategy/rule_weights.json, appends to
+//                                    data/strategy/STRATEGY_NOTES.md, and (if accuracy_entry
+//                                    given) appends one entry to data/strategy/accuracy_history.json
 // action: "test"                 -> read-only token probe, writes nothing
 //
 // Secrets (never in this file — set via `wrangler secret put`):
@@ -138,12 +140,19 @@ export default {
       // notes file, that log is the audit trail of every weight decision made, including
       // "no change, insufficient evidence" weeks.
       if (action === "strategy") {
-        const { rule_weights, notes_append } = payload;
+        const { rule_weights, notes_append, accuracy_entry } = payload;
         if (typeof notes_append !== "string" || !notes_append.trim()) {
           return json(400, { ok: false, action, error: "bad payload: notes_append must be a non-empty string" });
         }
         if (typeof rule_weights !== "object" || rule_weights === null || Array.isArray(rule_weights)) {
           return json(400, { ok: false, action, error: "bad payload: rule_weights must be an object" });
+        }
+        if (accuracy_entry != null && (
+          typeof accuracy_entry !== "object" || Array.isArray(accuracy_entry) ||
+          typeof accuracy_entry.n !== "number" || typeof accuracy_entry.correct !== "number" ||
+          typeof accuracy_entry.accuracy_pct !== "number"
+        )) {
+          return json(400, { ok: false, action, error: "bad payload: accuracy_entry must be {n, correct, accuracy_pct} (all numbers)" });
         }
 
         // Server-side date, not agent-claimed — same ground-truth principle as the sha below.
@@ -169,7 +178,23 @@ export default {
           nExisting?.sha
         );
 
-        return ok({ action, date: stamp, weights, notes });
+        let accuracy_history = null;
+        if (accuracy_entry) {
+          const aExisting = await ghGet("contents/data/strategy/accuracy_history.json");
+          const priorHistory = aExisting ? JSON.parse(b64decode(aExisting.content)) : [];
+          // De-dupe on date: a rerun for the same week replaces that entry rather than
+          // appending a second point for the same day.
+          const history = priorHistory.filter((e) => e.date !== stamp);
+          history.push({ date: stamp, n: accuracy_entry.n, correct: accuracy_entry.correct, accuracy_pct: accuracy_entry.accuracy_pct });
+          accuracy_history = await ghPut(
+            "contents/data/strategy/accuracy_history.json",
+            `strategy: accuracy history (${stamp})`,
+            history,
+            aExisting?.sha
+          );
+        }
+
+        return ok({ action, date: stamp, weights, notes, accuracy_history });
       }
 
       if (!entry?.date) {
