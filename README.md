@@ -11,7 +11,7 @@ Editorial intelligence-briefing design (Wired-inspired), dark/light mode toggle:
 - Sector outlook grid (BULLISH / BEARISH / NEUTRAL per sector)
 - Pick cards with watch zone, stop loss, target, and actual outcome once market closes
 - History tab: every past briefing, expandable
-- Performance tab: per-stock win rate, avg move, TradingView charts (6 metrics incl. FII flow), sector outlook tracker with correlation map
+- Performance tab: weekly backtest accuracy trend (vs 50% baseline), per-stock win rate, avg move, TradingView charts (6 metrics incl. FII flow), sector outlook tracker with correlation map
 
 ## Schedule
 
@@ -63,11 +63,16 @@ stock-intelligence/
 │   ├── index.json           <- ordered list of all briefing dates
 │   ├── 2026-06-16.json      <- one file per trading day
 │   ├── 2026-06-17.json
-│   └── ...
+│   ├── ...
+│   └── strategy/            <- weekly strategy review (ARCHITECTURE.md §17)
+│       ├── rule_weights.json       <- per-sector confidence multiplier (0.5-1.5x)
+│       ├── STRATEGY_NOTES.md       <- append-only weekly review log
+│       └── accuracy_history.json   <- one accuracy point per weekly review, charted on the dashboard
 ├── docs/                    <- GitHub Pages dashboard
 │   ├── index.html
 │   ├── style.css            <- Wired editorial design system
-│   └── app.js
+│   ├── app.js
+│   └── favicon.ico / favicon.svg / favicon-16.png / favicon-32.png / apple-touch-icon.png
 ├── cloudflare-worker/       <- Relay source (tracked -- no secrets in it, see ARCHITECTURE.md §5)
 │   └── src/index.js
 ├── .github/
@@ -79,7 +84,8 @@ stock-intelligence/
 [NOT in repo -- local only, contain credentials]
 agents/
 ├── morning-agent-prompt.md
-└── evening-agent-prompt.md
+├── evening-agent-prompt.md
+└── strategy-agent-prompt.md
 
 relay-secret.local.txt       <- Worker's RELAY_SECRET value
 ```
@@ -103,7 +109,8 @@ Each per-day file (`data/YYYY-MM-DD.json`):
     "sp500":      { "value": 7554,  "change_pct": 1.65 },
     "crude_oil":  { "value": 81.14, "change_pct": 0.48 },
     "usd_inr":    { "value": 94.75, "change_pct": -0.38 },
-    "gold":       { "value": 4309,  "change_pct": -0.3 }
+    "gold":       { "value": 4309,  "change_pct": -0.3 },
+    "india_vix":  { "value": 14.2,  "change_pct": -1.1, "regime": "NORMAL" }
   },
   "fii": { "net_cr": 200, "direction": "buying" },
   "news": [{
