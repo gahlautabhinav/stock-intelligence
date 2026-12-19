@@ -236,3 +236,31 @@ Overall accuracy is slightly below a coin flip. No sector cleared the evidence b
 - Large Cap/Broad Market, Infra, Fertilizer, Logistics: n=1 each — not enough data. No change.
 
 Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x. No MISS_EXAMPLE lines were printed (no flagged sectors), so no catalyst-pattern analysis was possible this week. No clear signal yet.
+
+## 2026-12-19
+
+## Weekly strategy review — 2026-12-19
+
+**Backtest: N=192 scored picks, overall direction accuracy 93/192 = 48.4%**
+
+- Upstream Oil: 46% (n=39), CI [32%,61%] — overlaps baseline. No change.
+- Airlines: 59% (n=27), CI [41%,75%] — overlaps baseline. No change.
+- IT Services: 37% (n=27), CI [22%,56%] — overlaps baseline (upper bound 56% > 48%). No change. Weakest of the larger buckets; watch it, but the gate was not cleared.
+- Paints: 50% (n=24), CI [31%,69%] — overlaps baseline. No change.
+- Gold-linked: 56% (n=18), CI [34%,75%] — overlaps baseline. No change.
+- Tyres: 43% (n=14), CI [21%,67%] — overlaps baseline. No change.
+- Private Banks: 64% (n=11), CI [35%,85%] — overlaps baseline. No change.
+- FMCG: n=7 — not enough data yet. No change.
+- OMC: n=6 — not enough data yet. No change.
+- Metals: n=5 — not enough data yet. No change.
+- Pharma: n=5 — not enough data yet. No change.
+- Auto OEM: n=3 — not enough data yet. No change.
+- Defense: n=2 — not enough data yet. No change.
+- Large Cap/Broad Market: n=1 — not enough data yet. No change.
+- Infra: n=1 — not enough data yet. No change.
+- Fertilizer: n=1 — not enough data yet. No change.
+- Logistics: n=1 — not enough data yet. No change.
+
+Observation: overall direction accuracy (48.4%) is statistically indistinguishable from a coin flip at N=192 (95% CI roughly 41%–55%). Sector reweighting cannot fix that on its own; the baseline itself is the bigger question for a future review, not something this weekly gate is designed to act on.
+
+Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x this week. No MISS_EXAMPLE lines were produced (no sector flagged), so no catalyst-level pattern analysis was done.
