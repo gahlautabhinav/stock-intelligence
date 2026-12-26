@@ -264,3 +264,39 @@ Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x
 Observation: overall direction accuracy (48.4%) is statistically indistinguishable from a coin flip at N=192 (95% CI roughly 41%–55%). Sector reweighting cannot fix that on its own; the baseline itself is the bigger question for a future review, not something this weekly gate is designed to act on.
 
 Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x this week. No MISS_EXAMPLE lines were produced (no sector flagged), so no catalyst-level pattern analysis was done.
+
+## 2026-12-26
+
+**Backtest: N=200 scored picks, overall direction accuracy 96/200 = 48.0%**
+
+All day files loaded (no fetch failures). No sector cleared the evidence bar in either direction.
+
+- Upstream Oil: 45% (18/40), CI [31%,60%] — overlaps baseline. No change.
+- IT Services: 35% (11/31), CI [21%,53%] — overlaps baseline. No change. Lowest hit rate among
+  sectors with n>=8, but the upper bound (53%) is still above the 48% baseline, so this is not
+  yet distinguishable from noise. Not flagged, so no miss examples were examined and no cause is claimed.
+- Airlines: 61% (17/28), CI [42%,76%] — overlaps baseline. No change.
+- Paints: 50% (12/24), CI [31%,69%] — overlaps baseline. No change.
+- Gold-linked: 58% (11/19), CI [36%,77%] — overlaps baseline. No change.
+- Tyres: 43% (6/14), CI [21%,67%] — overlaps baseline. No change.
+- Private Banks: 64% (7/11), CI [35%,85%] — overlaps baseline. No change.
+- FMCG: 57% (4/7), n=7 — not enough data yet. No change.
+- Metals: 50% (3/6), n=6 — not enough data yet. No change.
+- OMC: 50% (3/6), n=6 — not enough data yet. No change.
+- Pharma: 40% (2/5), n=5 — not enough data yet. No change.
+- Auto OEM: 33% (1/3), n=3 — not enough data yet. No change.
+- Defense: 0% (0/2), n=2 — not enough data yet. No change.
+- Large Cap/Broad Market: 100% (1/1), n=1 — not enough data yet. No change.
+- Infra: 0% (0/1), n=1 — not enough data yet. No change.
+- Fertilizer: 0% (0/1), n=1 — not enough data yet. No change.
+- Logistics: 0% (0/1), n=1 — not enough data yet. No change.
+
+Observations (not acted on):
+- Overall direction accuracy of 48.0% is statistically indistinguishable from a coin flip at N=200.
+  The sector weights are relative to that baseline, so a 1.0x weight means "no better or worse than
+  the system's average", not "this sector's calls are reliable".
+- Picks are concentrated: Upstream Oil, IT Services, Airlines and Paints account for 123 of 200
+  scored picks. Twelve other sectors have 33 picks between them, so most of the rulebook is still untested.
+
+Decision: reviewed, no sector cleared the evidence bar. All 17 sectors held at 1.0x this week;
+mechanical proposal accepted as-is with no overrides.
