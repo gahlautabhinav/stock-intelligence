@@ -300,3 +300,32 @@ Observations (not acted on):
 
 Decision: reviewed, no sector cleared the evidence bar. All 17 sectors held at 1.0x this week;
 mechanical proposal accepted as-is with no overrides.
+
+## 2027-01-02
+
+**Backtest: N=207 scored picks, overall direction accuracy 99/207 = 47.8%**
+
+- Upstream Oil: 43% (18/42), CI [29%,58%] — overlaps baseline. No change.
+- IT Services: 35% (11/31), CI [21%,53%] — overlaps baseline. No change. Lowest hit rate among the well-sampled sectors, but the upper bound (53%) is still above the 48% baseline, so the evidence bar is not cleared.
+- Airlines: 60% (18/30), CI [42%,75%] — overlaps baseline. No change.
+- Paints: 50% (13/26), CI [32%,68%] — overlaps baseline. No change.
+- Gold-linked: 60% (12/20), CI [39%,78%] — overlaps baseline. No change.
+- Tyres: 43% (6/14), CI [21%,67%] — overlaps baseline. No change.
+- Private Banks: 64% (7/11), CI [35%,85%] — overlaps baseline. No change.
+- FMCG: n=7 (4/7) — not enough data yet. No change.
+- Metals: n=6 (3/6) — not enough data yet. No change.
+- OMC: n=6 (3/6) — not enough data yet. No change.
+- Pharma: n=5 (2/5) — not enough data yet. No change.
+- Auto OEM: n=3 (1/3) — not enough data yet. No change.
+- Defense: n=2 (0/2) — not enough data yet. No change.
+- Large Cap/Broad Market: n=1 (1/1) — not enough data yet. No change.
+- Infra: n=1 (0/1) — not enough data yet. No change.
+- Fertilizer: n=1 (0/1) — not enough data yet. No change.
+- Logistics: n=1 (0/1) — not enough data yet. No change.
+
+Observations (not acted on):
+- No sector was flagged BOOST or DEPRIORITIZE, so the backtest printed no miss examples and no catalyst-level pattern analysis was done this week. No clear single cause to report.
+- Overall direction accuracy (47.8%) is itself slightly below a coin flip. With N=207 that is not distinguishable from 50%, so this is noted rather than interpreted. Sector weights are measured relative to this baseline and say nothing about whether the system as a whole has an edge.
+- All day files loaded; no fetch failures. 17 sectors have at least one scored pick.
+
+Decision: reviewed, no sector cleared the evidence bar. All weights held at 1.0x this week (mechanical proposal accepted as-is, no overrides).
